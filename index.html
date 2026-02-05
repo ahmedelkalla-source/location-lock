@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>التحقق من موقعك - يجب إن تكون داخل المعهد</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+<h2 id="msg">جاري التحقق من موقعك...</h2>
+
+<script>
+  // إحداثيات المعهد
+  const allowedLat = 30.0449;
+  const allowedLng = 31.2357;
+
+  // المسافة المسموح بها (بالمتر)
+  const allowedRadius = 100;
+
+  // لينك Google Sheet
+  const targetURL = "https://docs.google.com/spreadsheets/d/1xvJ84r4gPplrlhDI46zzPlRF7wrVVFAkQFlRgE2843s/edit?usp=sharing";
+
+  function getDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) *
+      Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const userLat = position.coords.latitude;
+      const userLng = position.coords.longitude;
+
+      const distance = getDistance(
+        userLat, userLng,
+        allowedLat, allowedLng
+      );
+
+      if (distance <= allowedRadius) {
+        window.location.href = targetURL;
+      } else {
+        document.getElementById("msg").innerText =
+          "❌ الرابط متاح بداخل المعهد فقط - تحذير";
+      }
+    },
+    () => {
+      document.getElementById("msg").innerText =
+        "⚠️ يجب السماح باللوكيشن لتتمكن من فتح اللينك - location permission from phone setting";
+    }
+  );
+</script>
+
+</body>
+</html>
