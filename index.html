@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <title>التحقق من موقعك - يجب إن تكون داخل المعهد</title>
+  <title>التحقق من موقعك - يجب أن تكون داخل المعهد</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -17,8 +17,8 @@
 
 <script>
   // إحداثيات المعهد
-  const allowedLat = 30.0449;
-  const allowedLng = 31.2357;
+  const allowedLat = 29.9731318;
+  const allowedLng = 30.9542281;
 
   // المسافة المسموح بها (بالمتر)
   const allowedRadius = 100;
@@ -54,12 +54,12 @@
         window.location.href = targetURL;
       } else {
         document.getElementById("msg").innerText =
-          "❌ الرابط متاح بداخل المعهد فقط - تحذير";
+          "❌ الرابط متاح داخل المعهد فقط";
       }
     },
     () => {
       document.getElementById("msg").innerText =
-        "⚠️ يجب السماح باللوكيشن لتتمكن من فتح اللينك - location permission from phone setting";
+        "⚠️ يجب السماح بالوصول إلى الموقع (Location) من إعدادات الهاتف";
     }
   );
 </script>
